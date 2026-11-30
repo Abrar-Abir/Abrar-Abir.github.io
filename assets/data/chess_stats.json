@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-29T04:50:47+00:00",
+  "fetched_at": "2026-11-30T05:25:52+00:00",
   "profile": {
     "username": "nu11pointer",
     "title": null,
@@ -28,8 +28,8 @@
         "draw": 55
       }
     },
-    "rapid_streak_days": 2,
-    "chess_com_streak_days": 396
+    "rapid_streak_days": 0,
+    "chess_com_streak_days": 397
   },
   "rating_history": {
     "rapid": [
