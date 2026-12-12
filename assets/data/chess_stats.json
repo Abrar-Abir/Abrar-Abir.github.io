@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-11T12:59:39+00:00",
+  "fetched_at": "2026-12-12T13:08:14+00:00",
   "profile": {
     "username": "nu11pointer",
     "title": null,
@@ -13,8 +13,8 @@
   "stats": {
     "chess_rapid": {
       "last": {
-        "rating": 1261,
-        "date": 1796941006,
+        "rating": 1262,
+        "date": 1797063865,
         "rd": 38
       },
       "best": {
@@ -23,12 +23,12 @@
         "game": "https://www.chess.com/game/live/169124314242"
       },
       "record": {
-        "win": 1054,
-        "loss": 989,
+        "win": 1055,
+        "loss": 990,
         "draw": 55
       }
     },
-    "rapid_streak_days": 2,
+    "rapid_streak_days": 1,
     "chess_com_streak_days": null
   },
   "rating_history": {
@@ -115,7 +115,7 @@
       },
       {
         "month": "2026-12",
-        "rating": 1261
+        "rating": 1262
       }
     ]
   }
