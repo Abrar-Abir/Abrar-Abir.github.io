@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T04:13:50+00:00",
+  "fetched_at": "2026-12-24T04:20:22+00:00",
   "profile": {
     "username": "nu11pointer",
     "title": null,
@@ -13,8 +13,8 @@
   "stats": {
     "chess_rapid": {
       "last": {
-        "rating": 1300,
-        "date": 1797986371,
+        "rating": 1292,
+        "date": 1798053724,
         "rd": 35
       },
       "best": {
@@ -24,7 +24,7 @@
       },
       "record": {
         "win": 1075,
-        "loss": 1005,
+        "loss": 1006,
         "draw": 56
       }
     },
@@ -115,7 +115,7 @@
       },
       {
         "month": "2026-12",
-        "rating": 1300
+        "rating": 1292
       }
     ]
   }
