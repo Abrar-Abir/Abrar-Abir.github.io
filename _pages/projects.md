@@ -5,7 +5,7 @@ permalink: /art/
 description: sampled collection of unpolished works
 nav: true
 nav_order: 3
-display_categories: [Typography, Not Typography]
+display_categories: [Typography, Not Typography, Comics]
 horizontal: false
 ---
 
