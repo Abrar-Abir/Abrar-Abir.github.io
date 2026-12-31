@@ -10,7 +10,7 @@ import json
 import re
 import sys
 import time
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from urllib import request, error
 
@@ -78,6 +78,24 @@ def scrape_streak(username: str) -> int | None:
         return None
 
 
+def carry_streak(today: date) -> tuple[int | None, str | None]:
+    """Advance the last saved official streak by one per calendar day.
+
+    chess.com blocks the profile scrape from CI, and the streak counts activity
+    the public API does not expose, so assume it is unbroken. A successful
+    scrape (any local run) or a hand edit of the JSON corrects it.
+    """
+    try:
+        saved = json.loads(OUT_PATH.read_text())["stats"]
+        days = saved["chess_com_streak_days"]
+        as_of = date.fromisoformat(saved["chess_com_streak_as_of"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None, None
+    if days is None:
+        return None, None
+    return days + (today - as_of).days, today.isoformat()
+
+
 def compute_streak(dates: set[str]) -> int:
     """Consecutive UTC days with a rapid game, ending today or yesterday."""
     if not dates:
@@ -112,7 +130,11 @@ def main() -> int:
         time.sleep(0.5)  # be polite
 
     streak_days = compute_streak(all_rapid_dates)
+    today = datetime.now(timezone.utc).date()
     chess_com_streak = scrape_streak(USERNAME)
+    streak_as_of = today.isoformat()
+    if chess_com_streak is None:
+        chess_com_streak, streak_as_of = carry_streak(today)
 
     out = {
         "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -130,6 +152,7 @@ def main() -> int:
             "chess_rapid": stats.get("chess_rapid"),
             "rapid_streak_days": streak_days,
             "chess_com_streak_days": chess_com_streak,
+            "chess_com_streak_as_of": streak_as_of,
         },
         "rating_history": {
             "rapid": rapid_history,
